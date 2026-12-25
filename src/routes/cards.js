@@ -12,7 +12,7 @@ router.get("/", async (req, res, next) => {
     const result = await query(
       `SELECT id, name, expansion_code, expansion_name, card_number, category, types, rarity, image_url
        FROM pokemon_cards
-       WHERE ($1 = '' OR name ILIKE '%' || $1 || '%')
+       WHERE ($1 = '' OR name ILIKE '%' || $1 || '%' OR id ILIKE '%' || $1 || '%')
          AND ($2 = '' OR expansion_code = $2 OR split_part(expansion_code, '-', 1) = $2)
          AND ($3 = '' OR rarity = $3)
          AND ($4 = '' OR category = $4)
