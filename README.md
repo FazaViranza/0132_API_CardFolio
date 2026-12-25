@@ -24,7 +24,7 @@ Path berikut memakai awalan `/api`. Endpoint pribadi memakai header `Authorizati
 | --- | --- | --- |
 | AUTH | POST `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` dan GET `/auth/me` | JWT, rotasi dan pencabutan refresh token tersedia |
 | CAT dan DET | GET `/cards`, GET `/cards/:id` | Pencarian dan filter melalui `search`, `expansion`, `rarity`, `category` |
-| COL dan WIS | GET `/collection` atau `/wishlist`, POST dan DELETE dengan tambahan `/:cardId` | Data dipisahkan per akun. Penambahan ke Collection menghapus entri Wishlist dalam transaksi yang sama |
+| COL dan WIS | GET `/collection` atau `/wishlist`, POST, PATCH (catatan) dan DELETE dengan tambahan `/:cardId` | Data dipisahkan per akun. Penambahan ke Collection menghapus entri Wishlist dalam transaksi yang sama |
 | DASH | GET `/dashboard` | Jumlah koleksi, wishlist, ekspansi dan kartu terbaru |
 | PRO | GET dan PATCH `/profile` | Pengguna dapat mengubah nama |
 | Expansions | GET dan POST `/admin/expansions`, PUT dan DELETE `/admin/expansions/:code` | Admin, pencarian melalui parameter search |
@@ -43,7 +43,13 @@ npm run seed
 CARDFOLIO_TEST_DB=yes node test/api.mjs
 ```
 
-Tes menjalankan server di port 14611 dan membuat dua akun sementara. Pengujian lokal tanggal 25 Desember 2026 lulus, termasuk isolasi akun, pemindahan wishlist, rotasi token dan logout. Deployment HTTPS serta pengujian lintas perangkat belum diverifikasi.
+Tes menjalankan server di port 14611 dan membuat dua akun sementara. Pengujian lokal tanggal 25 Desember 2026 lulus, termasuk isolasi akun, pemindahan wishlist, rotasi token dan logout. API produksi di [Vercel](https://cardfolio-api-0132.vercel.app/health) memakai PostgreSQL Supabase. Saat deployment, isi 5.447 kartu cocok dengan database lokal. Dua emulator berhasil bertukar data melalui HTTPS setelah login atau penyegaran.
+
+### Uji bersama Android
+
+Jalankan [run-p3.ps1](https://github.com/FazaViranza/0132_CardFolio/blob/master/run-p3.ps1) dari repo Android dengan dua emulator. [Runner backend](test/android.mjs) memerlukan Node.js 20+, dependensi dari npm ci, DATABASE_URL lokal dengan izin membuat database, dua secret JWT khusus pengujian dan port 14611 serta 14613 yang bebas. Gunakan .env lokal dan pastikan VERCEL tidak disetel.
+
+Runner membuat database sementara, mengisi katalog, menjalankan tes API, lalu menguji admin dan sinkronisasi A–B–A–B. Setelah memeriksa jumlah kartu, runner membersihkan database uji. Saved Filters tersimpan di Android dan tidak memiliki endpoint server.
 
 ## 4. Progres mingguan
 
@@ -59,7 +65,7 @@ Rentang pertemuan berikut merupakan pengelompokan kalender Senin–Minggu dalam 
 | 12 | 30 Nov–6 Des | Tidak ditemukan commit API pada periode ini. |
 | 13 | 7–13 Des | Tidak ditemukan commit API pada periode ini. |
 | 14 | 14–20 Des | Tidak ditemukan commit API pada periode ini. |
-| 15 | 21–27 Des | 22 Des · Konfigurasi dan tes integrasi [cba818d](https://github.com/FazaViranza/0132_CardFolio/commit/cba818d33cd4f20603687b7c69b70b16f82c1c4a). 24 Des · Seeder 5.447 kartu [afaf3cb](https://github.com/FazaViranza/0132_CardFolio/commit/afaf3cb9ba21674bd7159e8a866a6c8c877d2cb9). 25 Des · Transaksi wishlist [0d17ee1](https://github.com/FazaViranza/0132_CardFolio/commit/0d17ee1b30c5584cc108d9e2de050b2a3c4c2925) dan tes isolasi [dec238c](https://github.com/FazaViranza/0132_CardFolio/commit/dec238c171453d0f9de9fd5f5d5c26142996594c). Pemisahan API dimulai di [e716ecb](https://github.com/FazaViranza/0132_API_CardFolio/commit/e716ecb2759797c6dc8826e4e31ec30d658bd9b8) dengan skema [94278b6](https://github.com/FazaViranza/0132_API_CardFolio/commit/94278b697224db7a442c46b6b1f62d5a5c558612), server [788db28](https://github.com/FazaViranza/0132_API_CardFolio/commit/788db28855d9b2991c752beaf371a9b7e435f318) dan tes [e7ab696](https://github.com/FazaViranza/0132_API_CardFolio/commit/e7ab696ccde8eb7190983713d0bf5a5b59378504). |
+| 15 | 21–27 Des | 22 Des · Konfigurasi dan tes integrasi [cba818d](https://github.com/FazaViranza/0132_CardFolio/commit/cba818d33cd4f20603687b7c69b70b16f82c1c4a). 24 Des · Seeder 5.447 kartu [afaf3cb](https://github.com/FazaViranza/0132_CardFolio/commit/afaf3cb9ba21674bd7159e8a866a6c8c877d2cb9). 25 Des · Transaksi wishlist [0d17ee1](https://github.com/FazaViranza/0132_CardFolio/commit/0d17ee1b30c5584cc108d9e2de050b2a3c4c2925) dan tes isolasi [dec238c](https://github.com/FazaViranza/0132_CardFolio/commit/dec238c171453d0f9de9fd5f5d5c26142996594c). Pemisahan API dimulai di [e716ecb](https://github.com/FazaViranza/0132_API_CardFolio/commit/e716ecb2759797c6dc8826e4e31ec30d658bd9b8) dengan skema [94278b6](https://github.com/FazaViranza/0132_API_CardFolio/commit/94278b697224db7a442c46b6b1f62d5a5c558612), server [788db28](https://github.com/FazaViranza/0132_API_CardFolio/commit/788db28855d9b2991c752beaf371a9b7e435f318) dan tes [e7ab696](https://github.com/FazaViranza/0132_API_CardFolio/commit/e7ab696ccde8eb7190983713d0bf5a5b59378504). Pada 25 Des, API HTTPS dan sinkronisasi dua emulator lulus. Runner [984cab9](https://github.com/FazaViranza/0132_API_CardFolio/commit/984cab9) menguji admin dengan PostgreSQL sementara. |
 | 16 | 28–30 Des | Belum berlangsung saat pembaruan 25 Desember. |
 
 ### Verifikasi API lokal di Windows
