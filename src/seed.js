@@ -18,14 +18,19 @@ for (const row of extra.trimEnd().split(/\r?\n/)) {
   });
 }
 try {
-  // One statement keeps the seed atomic and avoids thousands of database round trips.
+  const sets = [...new Map(cards.map(c => [c.expansionCode, c.expansionName]))];
+  await pool.query(
+    "INSERT INTO expansions(code,name) SELECT * FROM unnest($1::text[], $2::text[]) ON CONFLICT (code) DO NOTHING",
+    [sets.map(([code]) => code), sets.map(([,name]) => name)]
+  );
   await pool.query(
     `INSERT INTO pokemon_cards
      (id,name,expansion_code,expansion_name,card_number,category,types,rarity,image_url)
-     SELECT id,name,"expansionCode","expansionName","cardNumber",category,types,rarity,"imageUrl"
+     SELECT id,c.name,"expansionCode",e.name,"cardNumber",category,types,rarity,"imageUrl"
      FROM jsonb_to_recordset($1::jsonb) AS c(
        id text, name text, "expansionCode" text, "expansionName" text,
        "cardNumber" integer, category text, types text[], rarity text, "imageUrl" text)
+     JOIN expansions e ON e.code=c."expansionCode"
      ON CONFLICT (id) DO UPDATE SET types=EXCLUDED.types
      WHERE cardinality(pokemon_cards.types)=0 AND cardinality(EXCLUDED.types)>0`,
     [JSON.stringify(cards)]
