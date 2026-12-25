@@ -13,9 +13,9 @@ function issueTokens(user) {
 
 router.post("/register", async (req, res, next) => {
   try {
-    const name = String(req.body.name || "").trim();
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const password = String(req.body.password || "");
+    const name = (typeof req.body?.name === "string" ? req.body.name : "").trim();
+    const email = (typeof req.body?.email === "string" ? req.body.email : "").trim().toLowerCase();
+    const password = (typeof req.body?.password === "string" ? req.body.password : "");
     if (name.length < 2 || name.length > 60 || email.length > 255 || !emailPattern.test(email) || password.length < 8 || Buffer.byteLength(password) > 72) {
       return res.status(400).json({ message: "Name (2–60 characters), valid email and password (8+ characters, max 72 bytes) are required" });
     }
@@ -37,8 +37,8 @@ router.post("/register", async (req, res, next) => {
 
 router.post("/login", async (req, res, next) => {
   try {
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const password = String(req.body.password || "");
+    const email = (typeof req.body?.email === "string" ? req.body.email : "").trim().toLowerCase();
+    const password = (typeof req.body?.password === "string" ? req.body.password : "");
     const result = await query("SELECT id, name, email, role, password_hash FROM users WHERE email = $1", [email]);
     const user = result.rows[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
@@ -55,7 +55,7 @@ router.post("/login", async (req, res, next) => {
 router.post("/refresh", async (req, res, next) => {
   let client;
   try {
-    const token = String(req.body.refreshToken || "");
+    const token = (typeof req.body?.refreshToken === "string" ? req.body.refreshToken : "");
     if (!token) return res.status(400).json({ message: "Refresh token is required" });
     let payload;
     try { payload = verifyRefreshToken(token); }
@@ -90,7 +90,7 @@ router.post("/refresh", async (req, res, next) => {
 
 router.post("/logout", async (req, res, next) => {
   try {
-    const token = String(req.body.refreshToken || "");
+    const token = (typeof req.body?.refreshToken === "string" ? req.body.refreshToken : "");
     if (token) await query("UPDATE refresh_tokens SET revoked_at = NOW() WHERE token_hash = $1 AND revoked_at IS NULL", [hashToken(token)]);
     return res.json({ message: "Logged out" });
   } catch (error) { return next(error); }
