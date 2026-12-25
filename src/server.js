@@ -33,5 +33,9 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ message: "Internal server error" });
 });
 
-const port = Number(process.env.PORT || 4000);
-app.listen(port, () => console.log(`Cardfolio API listening on :${port}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT || 4000);
+  app.listen(port, () => console.log(`Cardfolio API listening on :${port}`));
+}
