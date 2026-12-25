@@ -46,3 +46,7 @@ CREATE TABLE IF NOT EXISTS wishlist_entries (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE(user_id, card_id)
 );
+
+-- Safe to reapply to existing binders.
+ALTER TABLE collection_entries ADD COLUMN IF NOT EXISTS note VARCHAR(200) NOT NULL DEFAULT '';
+ALTER TABLE wishlist_entries ADD COLUMN IF NOT EXISTS note VARCHAR(200) NOT NULL DEFAULT '';
