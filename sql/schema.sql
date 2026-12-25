@@ -50,3 +50,21 @@ CREATE TABLE IF NOT EXISTS wishlist_entries (
 -- Safe to reapply to existing binders.
 ALTER TABLE collection_entries ADD COLUMN IF NOT EXISTS note VARCHAR(200) NOT NULL DEFAULT '';
 ALTER TABLE wishlist_entries ADD COLUMN IF NOT EXISTS note VARCHAR(200) NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS expansions (
+  code VARCHAR(20) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  UNIQUE(code,name)
+);
+INSERT INTO expansions(code,name)
+SELECT DISTINCT expansion_code, expansion_name FROM pokemon_cards
+ON CONFLICT (code) DO NOTHING;
+
+-- Keep the existing mobile response fields consistent even during renames.
+ALTER TABLE pokemon_cards DROP CONSTRAINT IF EXISTS card_expansion_fk,
+  ADD CONSTRAINT card_expansion_fk FOREIGN KEY (expansion_code,expansion_name)
+  REFERENCES expansions(code,name) ON UPDATE CASCADE ON DELETE RESTRICT;
+ALTER TABLE collection_entries DROP CONSTRAINT IF EXISTS collection_entries_card_id_fkey,
+  ADD CONSTRAINT collection_entries_card_id_fkey FOREIGN KEY(card_id) REFERENCES pokemon_cards(id) ON DELETE RESTRICT;
+ALTER TABLE wishlist_entries DROP CONSTRAINT IF EXISTS wishlist_entries_card_id_fkey,
+  ADD CONSTRAINT wishlist_entries_card_id_fkey FOREIGN KEY(card_id) REFERENCES pokemon_cards(id) ON DELETE RESTRICT;
