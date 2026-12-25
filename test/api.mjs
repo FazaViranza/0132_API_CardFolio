@@ -23,6 +23,16 @@ try {
     if (await fetch(base + "/health").then(r => r.ok).catch(() => false)) break;
     await wait(100);
   }
+  for (const [body, status] of [["{", 400], [JSON.stringify({ name: "x".repeat(1048576) }), 413]]) {
+    const response = await fetch(base + "/api/auth/register", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body
+    });
+    assert.equal(response.status, status);
+  }
+  for (const path of ["dashboard", "profile", "wishlist", "admin/cards"])
+    await request(path, null, "GET", undefined, 401);
+  for (const field of ["name", "email", "password"])
+    await request("auth/register", null, "POST", { ...a, [field]: [a[field]] }, 400);
   const cards = (await request("cards")).cards;
   assert.ok(cards.length >= 5447);
   assert.equal((await request("cards?expansion=CRZ")).cards.length, 230);
@@ -44,12 +54,19 @@ try {
   const token = session.accessToken;
   const other = (await request("auth/register", null, "POST", b, 201)).accessToken;
   assert.equal((await request("profile", token, "PATCH", { name: "Zaa" })).user.name, "Zaa");
+  await request("profile", token, "PATCH", { name: {} }, 400);
+  assert.equal((await request("profile", token)).user.name, "Zaa");
+  assert.equal((await request("profile", other)).user.name, b.name);
+  for (const method of ["PUT", "DELETE"])
+    await request("admin/cards/unknown", token, method, {}, 403);
   await request("admin/cards", token, "POST", {}, 403);
   for (const kind of ["wishlist", "collection"]) {
     await request(kind + "/unknown", token, "POST", {}, 404);
     await request(kind + "/" + id, token, "POST");
     await request(kind + "/" + id, token, "POST");
     assert.deepEqual((await request(kind, token)).cards.map(c => c.id), [id]);
+    await request(kind + "/" + id, other, "DELETE");
+    assert.equal((await request(kind, token)).cards[0].id, id);
     assert.equal((await request(kind, other)).cards.length, 0);
   }
   assert.equal((await request("wishlist", token)).cards.length, 0);
