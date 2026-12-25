@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { pool } from "../src/db.js";
+import { spawn } from "node:child_process";
+import { setTimeout as wait } from "node:timers/promises";
+
+if (process.env.CARDFOLIO_TEST_DB !== "yes") throw new Error("Use a disposable test database and set CARDFOLIO_TEST_DB=yes");
+const port = 14611;
+const server = spawn(process.execPath, ["src/server.js"], { env: { ...process.env, PORT: port }, stdio: "inherit" });
+const base = "http://127.0.0.1:" + port;
+async function request(path, token, method = "GET", data, expected = 200) {
+  const response = await fetch(base + "/api/" + path, {
+    method, headers: { "Content-Type": "application/json", ...(token && {Authorization: "Bearer " + token}) },
+    body: JSON.stringify(data)
+  });
+  assert.equal(response.status, expected, method + " " + path);
+  return response.json();
+}
+const account = () => ({ name: "Test Collector", email: randomUUID() + "@example.org", password: randomUUID() });
+const a = account(), b = account();
+try {
+  for (let i = 0; i < 50; i++) {
+    if (await fetch(base + "/health").then(r => r.ok).catch(() => false)) break;
+    await wait(100);
+  }
+  const cards = (await request("cards")).cards;
+  assert.ok(cards.length >= 5447);
+  assert.equal((await request("cards?expansion=CRZ")).cards.length, 230);
+  assert.equal((await request("cards?expansion=SIT")).cards.length, 245);
+  assert.equal((await request("cards?expansion=30C")).cards.length, 191);
+  assert.deepEqual(cards.find(c => c.id === "30C-CC11").types, ["Lightning", "Metal"]);
+  assert.equal((await request("cards?expansion=LOR")).cards.length, 247);
+  assert.equal((await request("cards?expansion=SVI")).cards.length, 258);
+  assert.equal(cards.find(c => c.id === "LOR-TG5").name, "Pikachu");
+  assert.equal(cards.find(c => c.id === "LOR-001").name, "Oddish");
+  assert.equal(cards.find(c => c.id === "SVI-001").name, "Pineco");
+  assert.equal(cards.filter(c => c.expansion_code === "DLR" && c.types.length).length, 114);
+  assert.deepEqual(cards.find(c => c.id === "DLR-001").types, ["Grass"]);
+  const id = "LOR-TG5";
+  await request("collection", null, "GET", undefined, 401);
+  await request("auth/register", null, "POST", a, 201);
+  await request("auth/register", null, "POST", a, 409);
+  const session = await request("auth/login", null, "POST", a);
+  const token = session.accessToken;
+  const other = (await request("auth/register", null, "POST", b, 201)).accessToken;
+  assert.equal((await request("profile", token, "PATCH", { name: "Zaa" })).user.name, "Zaa");
+  await request("admin/cards", token, "POST", {}, 403);
+  for (const kind of ["wishlist", "collection"]) {
+    await request(kind + "/unknown", token, "POST", {}, 404);
+    await request(kind + "/" + id, token, "POST");
+    await request(kind + "/" + id, token, "POST");
+    assert.deepEqual((await request(kind, token)).cards.map(c => c.id), [id]);
+    assert.equal((await request(kind, other)).cards.length, 0);
+  }
+  assert.equal((await request("wishlist", token)).cards.length, 0);
+  assert.equal((await request("dashboard", token)).wishlistCount, 0);
+  await request("wishlist/" + id, token, "POST", {}, 409);
+  await request("wishlist/" + id, other, "POST");
+  await request("collection/" + id, token, "POST");
+  assert.equal((await request("wishlist", other)).cards[0].id, id);
+  assert.equal((await request("dashboard", token)).recentCards[0].id, id);
+  for (const extra of ["LOR-005", "SVI-005", "DLR-005", "CRZ-GG1", "30C-B", "30C-R", "30C-G", "SIT-TG5"])
+    await request("collection/" + extra, token, "POST");
+  const stats = await request("dashboard", token);
+  assert.equal(stats.collectionCount, 9);
+  assert.equal(stats.expansionCount, 6);
+  for (const extra of ["LOR-005", "SVI-005", "DLR-005", "CRZ-GG1", "30C-B", "30C-R", "30C-G", "SIT-TG5"])
+    await request("collection/" + extra, token, "DELETE");
+  const fresh = await request("auth/refresh", null, "POST", {refreshToken: session.refreshToken});
+  assert.notEqual(fresh.refreshToken, session.refreshToken);
+  for (const kind of ["collection", "wishlist"]) {
+    await request(kind + "/" + id, fresh.accessToken, "DELETE");
+    assert.equal((await request(kind, token)).cards.length, 0);
+  }
+  await request("auth/logout", null, "POST", {refreshToken: fresh.refreshToken});
+  for (const refreshToken of [fresh.refreshToken, session.refreshToken])
+    await request("auth/refresh", null, "POST", {refreshToken}, 401);
+  console.log("API checks passed");
+} finally {
+  server.kill();
+  await pool.query("DELETE FROM users WHERE email IN ($1,$2)", [a.email,b.email]);
+  await pool.end();
+}
