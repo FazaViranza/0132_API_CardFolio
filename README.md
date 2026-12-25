@@ -27,9 +27,10 @@ Path berikut memakai awalan `/api`. Endpoint pribadi memakai header `Authorizati
 | COL dan WIS | GET `/collection` atau `/wishlist`, POST dan DELETE dengan tambahan `/:cardId` | Data dipisahkan per akun. Penambahan ke Collection menghapus entri Wishlist dalam transaksi yang sama |
 | DASH | GET `/dashboard` | Jumlah koleksi, wishlist, ekspansi dan kartu terbaru |
 | PRO | GET dan PATCH `/profile` | Pengguna dapat mengubah nama |
+| Expansions | GET dan POST `/admin/expansions`, PUT dan DELETE `/admin/expansions/:code` | Admin, pencarian melalui parameter search |
 | Admin | POST `/admin/cards`, PUT dan DELETE `/admin/cards/:id` | Hak akses admin diperiksa di server |
 
-Skema [PostgreSQL](sql/schema.sql) memuat pengguna, kartu, relasi koleksi, relasi wishlist dan refresh token. Nama dan kode ekspansi tersimpan pada kartu. Seeder menggabungkan [Delta Reign](data/delta-reign.json) dan [ekspansi lainnya](data/sets/expansions.tsv). Katalog berisi 5.447 kartu dari 27 ekspansi.
+Skema [PostgreSQL](sql/schema.sql) memuat pengguna, kartu, relasi koleksi, relasi wishlist dan refresh token. Tabel expansions menyimpan 34 kode untuk 27 nama ekspansi termasuk subset. Foreign key komposit memastikan kode dan nama pada kartu sesuai dengan tabel tersebut. Seeder menggabungkan [Delta Reign](data/delta-reign.json) dan [ekspansi lainnya](data/sets/expansions.tsv). Katalog berisi 5.447 kartu dari 27 ekspansi.
 
 ## 3. Pengujian
 
@@ -73,3 +74,11 @@ node --env-file="$HOME\cardfolio-test.env" test/api.mjs
 Pastikan DATABASE_URL menunjuk ke database tes. Variabel lingkungan shell yang sudah ada mengalahkan nilai file. Tes membuat dua akun sementara dan menghapusnya setelah selesai. Port 14611 harus kosong.
 
 Tes memeriksa respons 400 untuk JSON rusak, 413 untuk payload lebih dari 1 MiB, 401 untuk akses tanpa sesi, dan 403 saat kolektor mencoba mengubah katalog admin. Tes juga memastikan penghapusan dari akun kedua tidak mengubah daftar akun pertama.
+
+### Migrasi katalog
+
+Buat cadangan terlebih dahulu. Untuk volume lama, jalankan `psql -X -1 -v ON_ERROR_STOP=1 -f sql/schema.sql` pada database yang dituju sebelum memulai API atau seed. Docker hanya menjalankan skrip init secara otomatis pada volume kosong. Jangan menghapus volume untuk migrasi.
+
+Admin membuat ekspansi dengan code dan name. Kode menjadi identitas tetap. Saat mengedit nama, seluruh kartu pada kode tersebut ikut berubah. Kartu baru memerlukan id, name, expansionCode, cardNumber (bilangan bulat mulai 0), category dan rarity. types berupa array. imageUrl boleh kosong atau URL HTTPS. Nama ekspansi diambil dari database. Pencarian /api/cards?search= menerima nama dan ID.
+
+Server menolak akses admin dari kolektor (403) serta penghapusan ekspansi atau kartu yang digunakan (409). Registrasi membuat akun kolektor. Akun admin tes hanya hidup selama pengujian dan tidak memberikan hak pada akun aplikasi.
