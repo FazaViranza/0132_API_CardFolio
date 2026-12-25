@@ -68,6 +68,20 @@ try {
     await request(kind + "/" + id, other, "DELETE");
     assert.equal((await request(kind, token)).cards[0].id, id);
     assert.equal((await request(kind, other)).cards.length, 0);
+    const path = kind + "/" + id;
+    const readNote = async () => (await request(kind, token)).cards[0].note;
+    assert.equal(await readNote(), kind === "collection" ? "wishlist" : "");
+    await request(path, null, "PATCH", { note: "abc" }, 401);
+    await request(path, other, "PATCH", { note: "abc" }, 404);
+    for (const note of [null, {}, "x".repeat(201), "\0", "\ud800"])
+      await request(path, token, "PATCH", { note }, 400);
+    await request(path, token, "PATCH", { note: "x".repeat(200) });
+    assert.equal(await readNote(), "x".repeat(200));
+    await request(path, token, "PATCH", { note: "" });
+    assert.equal(await readNote(), "");
+    await request(path, token, "PATCH", { note: "  " + kind + "  " });
+    await request(path, token, "POST");
+    assert.equal(await readNote(), kind);
   }
   assert.equal((await request("wishlist", token)).cards.length, 0);
   assert.equal((await request("dashboard", token)).wishlistCount, 0);
