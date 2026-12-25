@@ -1,0 +1,1781 @@
+[
+  {
+    "id": "DLR-001",
+    "name": "Heracross",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 1,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_001_R_EN.png"
+  },
+  {
+    "id": "DLR-002",
+    "name": "Surskit",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 2,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_002_R_EN.png"
+  },
+  {
+    "id": "DLR-003",
+    "name": "Masquerain",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 3,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_003_R_EN.png"
+  },
+  {
+    "id": "DLR-004",
+    "name": "Cacnea",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 4,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_004_R_EN.png"
+  },
+  {
+    "id": "DLR-005",
+    "name": "Cacturne",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 5,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_005_R_EN.png"
+  },
+  {
+    "id": "DLR-006",
+    "name": "Combee",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 6,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_006_R_EN.png"
+  },
+  {
+    "id": "DLR-007",
+    "name": "Vespiquen",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 7,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_007_R_EN.png"
+  },
+  {
+    "id": "DLR-008",
+    "name": "Shaymin",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 8,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_008_R_EN.png"
+  },
+  {
+    "id": "DLR-009",
+    "name": "Virizion",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 9,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_009_R_EN.png"
+  },
+  {
+    "id": "DLR-010",
+    "name": "Wimpod",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 10,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_010_R_EN.png"
+  },
+  {
+    "id": "DLR-011",
+    "name": "Mega Golisopod ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 11,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_011_R_EN.png"
+  },
+  {
+    "id": "DLR-012",
+    "name": "Sprigatito",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 12,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_012_R_EN.png"
+  },
+  {
+    "id": "DLR-013",
+    "name": "Floragato",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 13,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_013_R_EN.png"
+  },
+  {
+    "id": "DLR-014",
+    "name": "Meowscarada ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 14,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_014_R_EN.png"
+  },
+  {
+    "id": "DLR-015",
+    "name": "Smoliv",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 15,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_015_R_EN.png"
+  },
+  {
+    "id": "DLR-016",
+    "name": "Dolliv",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 16,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_016_R_EN.png"
+  },
+  {
+    "id": "DLR-017",
+    "name": "Arboliva",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 17,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_017_R_EN.png"
+  },
+  {
+    "id": "DLR-018",
+    "name": "Growlithe",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 18,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_018_R_EN.png"
+  },
+  {
+    "id": "DLR-019",
+    "name": "Arcanine",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 19,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_019_R_EN.png"
+  },
+  {
+    "id": "DLR-020",
+    "name": "Magmar",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 20,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_020_R_EN.png"
+  },
+  {
+    "id": "DLR-021",
+    "name": "Magmortar",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 21,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_021_R_EN.png"
+  },
+  {
+    "id": "DLR-022",
+    "name": "Torkoal",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 22,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_022_R_EN.png"
+  },
+  {
+    "id": "DLR-023",
+    "name": "Heat Rotom ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 23,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_023_R_EN.png"
+  },
+  {
+    "id": "DLR-024",
+    "name": "Heatmor",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 24,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_024_R_EN.png"
+  },
+  {
+    "id": "DLR-025",
+    "name": "Mantine",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 25,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_025_R_EN.png"
+  },
+  {
+    "id": "DLR-026",
+    "name": "Kyogre",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 26,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_026_R_EN.png"
+  },
+  {
+    "id": "DLR-027",
+    "name": "Frillish",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 27,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_027_R_EN.png"
+  },
+  {
+    "id": "DLR-028",
+    "name": "Jellicent",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 28,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_028_R_EN.png"
+  },
+  {
+    "id": "DLR-029",
+    "name": "Wishiwashi ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 29,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_029_R_EN.png"
+  },
+  {
+    "id": "DLR-030",
+    "name": "Electabuzz",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 30,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_030_R_EN.png"
+  },
+  {
+    "id": "DLR-031",
+    "name": "Electivire",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 31,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_031_R_EN.png"
+  },
+  {
+    "id": "DLR-032",
+    "name": "Jolteon",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 32,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_032_R_EN.png"
+  },
+  {
+    "id": "DLR-033",
+    "name": "Raikou ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 33,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_033_R_EN.png"
+  },
+  {
+    "id": "DLR-034",
+    "name": "Rotom",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 34,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_034_R_EN.png"
+  },
+  {
+    "id": "DLR-035",
+    "name": "Thundurus",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 35,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_035_R_EN.png"
+  },
+  {
+    "id": "DLR-036",
+    "name": "Pincurchin",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 36,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_036_R_EN.png"
+  },
+  {
+    "id": "DLR-037",
+    "name": "Pawmi",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 37,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_037_R_EN.png"
+  },
+  {
+    "id": "DLR-038",
+    "name": "Pawmo",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 38,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_038_R_EN.png"
+  },
+  {
+    "id": "DLR-039",
+    "name": "Pawmot",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 39,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_039_R_EN.png"
+  },
+  {
+    "id": "DLR-040",
+    "name": "Wattrel",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 40,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_040_R_EN.png"
+  },
+  {
+    "id": "DLR-041",
+    "name": "Kilowattrel",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 41,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_041_R_EN.png"
+  },
+  {
+    "id": "DLR-042",
+    "name": "Miraidon",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 42,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_042_R_EN.png"
+  },
+  {
+    "id": "DLR-043",
+    "name": "Drowzee",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 43,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_043_R_EN.png"
+  },
+  {
+    "id": "DLR-044",
+    "name": "Hypno",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 44,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_044_R_EN.png"
+  },
+  {
+    "id": "DLR-045",
+    "name": "Giratina",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 45,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_045_R_EN.png"
+  },
+  {
+    "id": "DLR-046",
+    "name": "Golett",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 46,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_046_R_EN.png"
+  },
+  {
+    "id": "DLR-047",
+    "name": "Mega Golurk ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 47,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_047_R_EN.png"
+  },
+  {
+    "id": "DLR-048",
+    "name": "Enamorus",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 48,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_048_R_EN.png"
+  },
+  {
+    "id": "DLR-049",
+    "name": "Sandshrew",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 49,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_049_R_EN.png"
+  },
+  {
+    "id": "DLR-050",
+    "name": "Sandslash",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 50,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_050_R_EN.png"
+  },
+  {
+    "id": "DLR-051",
+    "name": "Onix",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 51,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_051_R_EN.png"
+  },
+  {
+    "id": "DLR-052",
+    "name": "Steelix",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 52,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_052_R_EN.png"
+  },
+  {
+    "id": "DLR-053",
+    "name": "Groudon",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 53,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_053_R_EN.png"
+  },
+  {
+    "id": "DLR-054",
+    "name": "Landorus",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 54,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_054_R_EN.png"
+  },
+  {
+    "id": "DLR-055",
+    "name": "Nidoran F",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 55,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_055_R_EN.png"
+  },
+  {
+    "id": "DLR-056",
+    "name": "Nidorina",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 56,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_056_R_EN.png"
+  },
+  {
+    "id": "DLR-057",
+    "name": "Nidoqueen",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 57,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_057_R_EN.png"
+  },
+  {
+    "id": "DLR-058",
+    "name": "Spinarak",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 58,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_058_R_EN.png"
+  },
+  {
+    "id": "DLR-059",
+    "name": "Ariados",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 59,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_059_R_EN.png"
+  },
+  {
+    "id": "DLR-060",
+    "name": "Sableye",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 60,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_060_R_EN.png"
+  },
+  {
+    "id": "DLR-061",
+    "name": "Carvanha",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 61,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_061_R_EN.png"
+  },
+  {
+    "id": "DLR-062",
+    "name": "Sharpedo",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 62,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_062_R_EN.png"
+  },
+  {
+    "id": "DLR-063",
+    "name": "Darkrai",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 63,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_063_R_EN.png"
+  },
+  {
+    "id": "DLR-064",
+    "name": "Purrloin",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 64,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_064_R_EN.png"
+  },
+  {
+    "id": "DLR-065",
+    "name": "Liepard",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 65,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_065_R_EN.png"
+  },
+  {
+    "id": "DLR-066",
+    "name": "Zorua",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 66,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_066_R_EN.png"
+  },
+  {
+    "id": "DLR-067",
+    "name": "Zoroark ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 67,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_067_R_EN.png"
+  },
+  {
+    "id": "DLR-068",
+    "name": "Inkay",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 68,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_068_R_EN.png"
+  },
+  {
+    "id": "DLR-069",
+    "name": "Mega Malamar ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 69,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_069_R_EN.png"
+  },
+  {
+    "id": "DLR-070",
+    "name": "Morpeko",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 70,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_070_R_EN.png"
+  },
+  {
+    "id": "DLR-071",
+    "name": "Zarude",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 71,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_071_R_EN.png"
+  },
+  {
+    "id": "DLR-072",
+    "name": "Druddigon",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 72,
+    "types": [
+      "Dragon"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_072_R_EN.png"
+  },
+  {
+    "id": "DLR-073",
+    "name": "Jangmo-o",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 73,
+    "types": [
+      "Dragon"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_073_R_EN.png"
+  },
+  {
+    "id": "DLR-074",
+    "name": "Hakamo-o",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 74,
+    "types": [
+      "Dragon"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_074_R_EN.png"
+  },
+  {
+    "id": "DLR-075",
+    "name": "Kommo-o",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 75,
+    "types": [
+      "Dragon"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_075_R_EN.png"
+  },
+  {
+    "id": "DLR-076",
+    "name": "Cyclizar",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 76,
+    "types": [
+      "Dragon"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_076_R_EN.png"
+  },
+  {
+    "id": "DLR-077",
+    "name": "Tauros",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 77,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_077_R_EN.png"
+  },
+  {
+    "id": "DLR-078",
+    "name": "Eevee",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 78,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_078_R_EN.png"
+  },
+  {
+    "id": "DLR-079",
+    "name": "Delibird",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 79,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_079_R_EN.png"
+  },
+  {
+    "id": "DLR-080",
+    "name": "Azurill",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 80,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_080_R_EN.png"
+  },
+  {
+    "id": "DLR-081",
+    "name": "Swablu",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 81,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_081_R_EN.png"
+  },
+  {
+    "id": "DLR-082",
+    "name": "Altaria",
+    "rarity": "Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 82,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_082_R_EN.png"
+  },
+  {
+    "id": "DLR-083",
+    "name": "Kecleon",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 83,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_083_R_EN.png"
+  },
+  {
+    "id": "DLR-084",
+    "name": "Mega Rayquaza ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 84,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_084_R_EN.png"
+  },
+  {
+    "id": "DLR-085",
+    "name": "Tornadus",
+    "rarity": "Uncommon",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 85,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_085_R_EN.png"
+  },
+  {
+    "id": "DLR-086",
+    "name": "Fletchling",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 86,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_086_R_EN.png"
+  },
+  {
+    "id": "DLR-087",
+    "name": "Fletchinder",
+    "rarity": "Common",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 87,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_087_R_EN.png"
+  },
+  {
+    "id": "DLR-088",
+    "name": "Talonflame ex",
+    "rarity": "Double Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 88,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_088_R_EN.png"
+  },
+  {
+    "id": "DLR-089",
+    "name": "Aarune",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 89,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_089_R_EN.png"
+  },
+  {
+    "id": "DLR-090",
+    "name": "Adventure Lantern",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 90,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_090_R_EN.png"
+  },
+  {
+    "id": "DLR-091",
+    "name": "Custom Vest",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 91,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_091_R_EN.png"
+  },
+  {
+    "id": "DLR-092",
+    "name": "Emcee's Hype",
+    "rarity": "Common",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 92,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_092_R_EN.png"
+  },
+  {
+    "id": "DLR-093",
+    "name": "Grisham",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 93,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_093_R_EN.png"
+  },
+  {
+    "id": "DLR-094",
+    "name": "Legendary Pyroduct (Left)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 94,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_094_R_EN.png"
+  },
+  {
+    "id": "DLR-095",
+    "name": "Legendary Pyroduct (Right)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 95,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_095_R_EN.png"
+  },
+  {
+    "id": "DLR-096",
+    "name": "Legendary Summit (Left)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 96,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_096_R_EN.png"
+  },
+  {
+    "id": "DLR-097",
+    "name": "Legendary Summit (Right)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 97,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_097_R_EN.png"
+  },
+  {
+    "id": "DLR-098",
+    "name": "Legendary Trench (Left)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 98,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_098_R_EN.png"
+  },
+  {
+    "id": "DLR-099",
+    "name": "Legendary Trench (Right)",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 99,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_099_R_EN.png"
+  },
+  {
+    "id": "DLR-100",
+    "name": "Mega Rayquaza Cap",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 100,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_100_R_EN.png"
+  },
+  {
+    "id": "DLR-101",
+    "name": "Tasty Rice Ball",
+    "rarity": "Common",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 101,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_101_R_EN.png"
+  },
+  {
+    "id": "DLR-102",
+    "name": "Tate & Liza's Training",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 102,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_102_R_EN.png"
+  },
+  {
+    "id": "DLR-103",
+    "name": "Zinnia's Trust",
+    "rarity": "Uncommon",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 103,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_103_R_EN.png"
+  },
+  {
+    "id": "DLR-104",
+    "name": "Masquerain",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 104,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_104_R_EN.png"
+  },
+  {
+    "id": "DLR-105",
+    "name": "Sprigatito",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 105,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_105_R_EN.png"
+  },
+  {
+    "id": "DLR-106",
+    "name": "Growlithe",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 106,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_106_R_EN.png"
+  },
+  {
+    "id": "DLR-107",
+    "name": "Magmortar",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 107,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_107_R_EN.png"
+  },
+  {
+    "id": "DLR-108",
+    "name": "Electivire",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 108,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_108_R_EN.png"
+  },
+  {
+    "id": "DLR-109",
+    "name": "Pincurchin",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 109,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_109_R_EN.png"
+  },
+  {
+    "id": "DLR-110",
+    "name": "Enamorus",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 110,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_110_R_EN.png"
+  },
+  {
+    "id": "DLR-111",
+    "name": "Groudon",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 111,
+    "types": [
+      "Fighting"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_111_R_EN.png"
+  },
+  {
+    "id": "DLR-112",
+    "name": "Zorua",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 112,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_112_R_EN.png"
+  },
+  {
+    "id": "DLR-113",
+    "name": "Inkay",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 113,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_113_R_EN.png"
+  },
+  {
+    "id": "DLR-114",
+    "name": "Eevee",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 114,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_114_R_EN.png"
+  },
+  {
+    "id": "DLR-115",
+    "name": "Azurill",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 115,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_115_R_EN.png"
+  },
+  {
+    "id": "DLR-116",
+    "name": "Altaria",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 116,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_116_R_EN.png"
+  },
+  {
+    "id": "DLR-117",
+    "name": "Kecleon",
+    "rarity": "Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 117,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_117_R_EN.png"
+  },
+  {
+    "id": "DLR-118",
+    "name": "Mega Golisopod ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 118,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_118_R_EN.png"
+  },
+  {
+    "id": "DLR-119",
+    "name": "Heat Rotom ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 119,
+    "types": [
+      "Fire"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_119_R_EN.png"
+  },
+  {
+    "id": "DLR-120",
+    "name": "Wishiwashi ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 120,
+    "types": [
+      "Water"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_120_R_EN.png"
+  },
+  {
+    "id": "DLR-121",
+    "name": "Raikou ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 121,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_121_R_EN.png"
+  },
+  {
+    "id": "DLR-122",
+    "name": "Mega Golurk ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 122,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_122_R_EN.png"
+  },
+  {
+    "id": "DLR-123",
+    "name": "Mega Malamar ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 123,
+    "types": [
+      "Darkness"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_123_R_EN.png"
+  },
+  {
+    "id": "DLR-124",
+    "name": "Talonflame ex",
+    "rarity": "Ultra Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 124,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_124_R_EN.png"
+  },
+  {
+    "id": "DLR-125",
+    "name": "Aarune",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 125,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_125_R_EN.png"
+  },
+  {
+    "id": "DLR-126",
+    "name": "Adventure Lantern",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 126,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_126_R_EN.png"
+  },
+  {
+    "id": "DLR-127",
+    "name": "Custom Vest",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 127,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_127_R_EN.png"
+  },
+  {
+    "id": "DLR-128",
+    "name": "Emcee's Hype",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 128,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_128_R_EN.png"
+  },
+  {
+    "id": "DLR-129",
+    "name": "Pokemon Catcher",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 129,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_129_R_EN.png"
+  },
+  {
+    "id": "DLR-130",
+    "name": "Tate & Liza's Training",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 130,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_130_R_EN.png"
+  },
+  {
+    "id": "DLR-131",
+    "name": "Zinnia's Trust",
+    "rarity": "Ultra Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 131,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_131_R_EN.png"
+  },
+  {
+    "id": "DLR-132",
+    "name": "Bubbly Water Energy",
+    "rarity": "Ultra Rare",
+    "category": "Energy",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 132,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_132_R_EN.png"
+  },
+  {
+    "id": "DLR-133",
+    "name": "Growing Grass Energy",
+    "rarity": "Ultra Rare",
+    "category": "Energy",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 133,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_133_R_EN.png"
+  },
+  {
+    "id": "DLR-134",
+    "name": "Nitro Fire Energy",
+    "rarity": "Ultra Rare",
+    "category": "Energy",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 134,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_134_R_EN.png"
+  },
+  {
+    "id": "DLR-135",
+    "name": "Mega Golisopod ex",
+    "rarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 135,
+    "types": [
+      "Grass"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_135_R_EN.png"
+  },
+  {
+    "id": "DLR-136",
+    "name": "Raikou ex",
+    "rarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 136,
+    "types": [
+      "Lightning"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_136_R_EN.png"
+  },
+  {
+    "id": "DLR-137",
+    "name": "Mega Golurk ex",
+    "rarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 137,
+    "types": [
+      "Psychic"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_137_R_EN.png"
+  },
+  {
+    "id": "DLR-138",
+    "name": "Mega Rayquaza ex",
+    "rarity": "Special Illustration Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 138,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_138_R_EN.png"
+  },
+  {
+    "id": "DLR-139",
+    "name": "Aarune",
+    "rarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 139,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_139_R_EN.png"
+  },
+  {
+    "id": "DLR-140",
+    "name": "Zinnia's Trust",
+    "rarity": "Special Illustration Rare",
+    "category": "Trainer",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 140,
+    "types": [],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_140_R_EN.png"
+  },
+  {
+    "id": "DLR-141",
+    "name": "Mega Rayquaza ex",
+    "rarity": "Mega Hyper Rare",
+    "category": "Pokemon",
+    "expansionCode": "DLR",
+    "expansionName": "Delta Reign",
+    "cardNumber": 141,
+    "types": [
+      "Colorless"
+    ],
+    "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DLR/DLR_141_R_EN.png"
+  }
+]
