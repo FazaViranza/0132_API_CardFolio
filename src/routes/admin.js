@@ -4,45 +4,76 @@ import { query } from "../db.js";
 
 const router = Router();
 router.use(authenticate, authorize("admin"));
+const valid = (v, max) => typeof v === "string" && v.trim().length > 0 &&
+  v.length <= max && !v.includes("\0") && v.isWellFormed();
+const code = (v, max) => valid(v, max) && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(v);
+const invalid = res => res.status(400).json({message: "Invalid fields"});
+const send = (res, result, status=200) => result.rowCount
+  ? res.status(status).json({message:"Saved", ...result.rows[0]})
+  : res.status(404).json({message:"Record or expansion not found"});
 
-router.post("/cards", async (req, res, next) => {
+router.get("/expansions", async (req,res,next) => {
   try {
-    const c = req.body;
-    const required = ["id", "name", "expansionCode", "expansionName", "cardNumber", "category", "rarity"];
-    if (required.some(key => c[key] === undefined || c[key] === null || c[key] === "")) {
-      return res.status(400).json({ message: "All card fields are required" });
-    }
-    const result = await query(
-      `INSERT INTO pokemon_cards (id,name,expansion_code,expansion_name,card_number,category,types,rarity,image_url)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
-      [c.id,c.name,c.expansionCode,c.expansionName,Number(c.cardNumber),c.category,c.types || [],c.rarity,c.imageUrl || null]
-    );
-    return res.status(201).json({ id: result.rows[0].id });
-  } catch (error) {
-    if (error.code === "23505") return res.status(409).json({ message: "Card already exists" });
-    return next(error);
-  }
+    const {rows} = await query(
+      `SELECT e.code,e.name,count(c.id)::int AS total FROM expansions e
+       LEFT JOIN pokemon_cards c ON c.expansion_code=e.code
+       WHERE e.code ILIKE $1 OR e.name ILIKE $1 GROUP BY e.code ORDER BY e.code`,
+      ["%" + String(req.query.search || "").trim() + "%"]);
+    res.json(rows);
+  } catch (error) { next(error); }
 });
 
-router.put("/cards/:id", async (req, res, next) => {
+router.post("/expansions", async (req,res,next) => {
   try {
-    const c = req.body;
-    const result = await query(
-      `UPDATE pokemon_cards SET name=$1, expansion_code=$2, expansion_name=$3, card_number=$4,
-       category=$5, types=$6, rarity=$7, image_url=$8 WHERE id=$9 RETURNING id`,
-      [c.name,c.expansionCode,c.expansionName,Number(c.cardNumber),c.category,c.types || [],c.rarity,c.imageUrl || null,req.params.id]
-    );
-    if (!result.rowCount) return res.status(404).json({ message: "Card not found" });
-    return res.json({ message: "Card updated" });
-  } catch (error) { return next(error); }
+    const {code:id,name} = req.body ?? {};
+    if (!code(id,20) || !valid(name,100)) return invalid(res);
+    send(res,await query("INSERT INTO expansions(code,name) VALUES($1,$2) RETURNING code",
+      [id,name.trim()]),201);
+  } catch (error) { next(error); }
+});
+router.put("/expansions/:id", async (req,res,next) => {
+  try {
+    if (!valid(req.body?.name,100)) return invalid(res);
+    send(res,await query("UPDATE expansions SET name=$2 WHERE code=$1 RETURNING code",
+      [req.params.id,req.body.name.trim()]));
+  } catch (error) { next(error); }
 });
 
-router.delete("/cards/:id", async (req, res, next) => {
+async function writeCard(req,res,next) {
   try {
-    const result = await query("DELETE FROM pokemon_cards WHERE id=$1 RETURNING id", [req.params.id]);
-    if (!result.rowCount) return res.status(404).json({ message: "Card not found" });
-    return res.json({ message: "Card deleted" });
-  } catch (error) { return next(error); }
+    const c = req.body ?? {};
+    const id = req.params.id ?? c.id;
+    const types = c.types ?? [];
+    if (!code(id,32) || !valid(c.name,150) || !code(c.expansionCode,20) ||
+        !Number.isInteger(c.cardNumber) || c.cardNumber < 0 || c.cardNumber > 2147483647 ||
+        !valid(c.category,30) || !valid(c.rarity,60) || !Array.isArray(types) ||
+        !types.every(t => valid(t,50)) ||
+        (c.imageUrl && (!valid(c.imageUrl,2048) || !URL.canParse(c.imageUrl) ||
+          new URL(c.imageUrl).protocol !== "https:"))) return invalid(res);
+    const params = [id,c.name.trim(),c.expansionCode,c.cardNumber,c.category.trim(),
+      types.map(t=>t.trim()),c.rarity.trim(),c.imageUrl || null];
+    const create = req.method === "POST";
+    const result = await query(create ?
+      `INSERT INTO pokemon_cards(id,name,expansion_code,expansion_name,card_number,category,types,rarity,image_url)
+       SELECT $1,$2,code,name,$4,$5,$6,$7,$8 FROM expansions WHERE code=$3 RETURNING id` :
+      `UPDATE pokemon_cards c SET name=$2,expansion_code=e.code,expansion_name=e.name,
+       card_number=$4,category=$5,types=$6,rarity=$7,image_url=$8
+       FROM expansions e WHERE c.id=$1 AND e.code=$3 RETURNING c.id`, params);
+    send(res,result,create ? 201 : 200);
+  } catch (error) { next(error); }
+}
+router.post("/cards",writeCard);
+router.put("/cards/:id",writeCard);
+for (const [route,table,key] of [["cards","pokemon_cards","id"],["expansions","expansions","code"]]) {
+  router.delete("/"+route+"/:id", async (req,res,next) => {
+    try {
+      send(res,await query(`DELETE FROM ${table} WHERE ${key}=$1 RETURNING ${key}`,[req.params.id]));
+    } catch (error) { next(error); }
+  });
+}
+router.use((err,req,res,next) => {
+  if (["23505","23503","23001"].includes(err.code))
+    return res.status(409).json({message:"Duplicate or referenced record"});
+  next(err);
 });
-
 export default router;
