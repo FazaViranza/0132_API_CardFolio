@@ -1,0 +1,62 @@
+# CardFolio API
+
+Backend aplikasi [CardFolio Android](https://github.com/FazaViranza/0132_CardFolio) untuk mencatat koleksi kartu Pokémon TCG fisik. Proyek akhir Pengembangan Aplikasi Mobile, Nofila Faza Viranza (0132). Acuan fitur adalah CARDFOLIO-SRS-v0.1, 29 November 2026.
+
+## 1. Menjalankan API lokal
+
+Gunakan Node.js 20+ dan Docker Compose. Jalankan dari root repository API.
+
+```sh
+node setup.mjs
+docker compose up --build -d
+docker compose logs -f api
+```
+
+Buka [health check](http://localhost:4000/health). Skrip setup membuat `.env` lokal dan mempertahankan konfigurasi yang sudah ada. Jangan mengunggah file ini. Untuk menghentikan layanan tanpa menghapus volume data, gunakan `docker compose down`.
+
+Jika sebelumnya menjalankan Compose dari folder lama, gunakan nama proyek Compose dan file `.env` yang sama untuk mengakses volume lama. Lihat [panduan deployment](DEPLOYMENT.md) untuk konfigurasi PostgreSQL dan HTTPS.
+
+## 2. Status fitur dan endpoint
+
+Path berikut memakai awalan `/api`. Endpoint pribadi memakai header `Authorization: Bearer <accessToken>`.
+
+| Modul SRS | Implementasi | Status |
+| --- | --- | --- |
+| AUTH | POST `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` dan GET `/auth/me` | JWT, rotasi dan pencabutan refresh token tersedia |
+| CAT dan DET | GET `/cards`, GET `/cards/:id` | Pencarian dan filter melalui `search`, `expansion`, `rarity`, `category` |
+| COL dan WIS | GET `/collection` atau `/wishlist`, POST dan DELETE dengan tambahan `/:cardId` | Data dipisahkan per akun. Penambahan ke Collection menghapus entri Wishlist dalam transaksi yang sama |
+| DASH | GET `/dashboard` | Jumlah koleksi, wishlist, ekspansi dan kartu terbaru |
+| PRO | GET dan PATCH `/profile` | Pengguna dapat mengubah nama |
+| Admin | POST `/admin/cards`, PUT dan DELETE `/admin/cards/:id` | Hak akses admin diperiksa di server |
+
+Skema [PostgreSQL](sql/schema.sql) memuat pengguna, kartu, relasi koleksi, relasi wishlist dan refresh token. Nama dan kode ekspansi tersimpan pada kartu. Seeder menggabungkan [Delta Reign](data/delta-reign.json) dan [ekspansi lainnya](data/sets/expansions.tsv). Katalog berisi 5.447 kartu dari 27 ekspansi.
+
+## 3. Pengujian
+
+Untuk menjalankan [tes API](test/api.mjs), gunakan database PostgreSQL khusus pengujian. Siapkan variabel lingkungan `DATABASE_URL`, `JWT_ACCESS_SECRET` dan `JWT_REFRESH_SECRET` pada shell. Jalankan perintah berikut di Bash.
+
+```sh
+npm ci
+psql "$DATABASE_URL" -f sql/schema.sql
+npm run seed
+CARDFOLIO_TEST_DB=yes node test/api.mjs
+```
+
+Tes menjalankan server di port 14611 dan membuat dua akun sementara. Pengujian lokal tanggal 25 Desember 2026 lulus, termasuk isolasi akun, pemindahan wishlist, rotasi token dan logout. Deployment HTTPS serta pengujian lintas perangkat belum diverifikasi.
+
+## 4. Progres mingguan
+
+Hingga 25 Desember 2026, kode API dikembangkan di [folder backend lama](https://github.com/FazaViranza/0132_CardFolio/tree/a66f90a062dae84134bda2ff8ff4aae2780af0e2/backend). Tautan sebelum pemisahan mengarah ke commit asli di repository mobile. Commit migrasi mencatat pemindahan file, bukan pengembangan ulang fitur.
+
+Rentang pertemuan berikut merupakan pengelompokan kalender Senin–Minggu dalam WIB, dengan batas pengumpulan 30 Desember. Tanggal commit menjadi bukti aktivitas Git yang tersedia.
+
+| Pertemuan | Periode 2026 | Bukti pekerjaan API |
+| --- | --- | --- |
+| 9 | 9–15 Nov | Belum ditemukan commit API di riwayat master. Pengembangan katalog lokal dimulai 12 Nov di Android. |
+| 10 | 16–22 Nov | Tidak ditemukan commit API pada periode ini. |
+| 11 | 23–29 Nov | 29 Nov · Skema PostgreSQL, autentikasi dan endpoint awal masuk ke master melalui [f7928c5](https://github.com/FazaViranza/0132_CardFolio/commit/f7928c51dd45699a2e478fa85df589e3f5ed23c7). |
+| 12 | 30 Nov–6 Des | Tidak ditemukan commit API pada periode ini. |
+| 13 | 7–13 Des | Tidak ditemukan commit API pada periode ini. |
+| 14 | 14–20 Des | Tidak ditemukan commit API pada periode ini. |
+| 15 | 21–27 Des | 22 Des · Konfigurasi dan tes integrasi [cba818d](https://github.com/FazaViranza/0132_CardFolio/commit/cba818d33cd4f20603687b7c69b70b16f82c1c4a). 24 Des · Seeder 5.447 kartu [afaf3cb](https://github.com/FazaViranza/0132_CardFolio/commit/afaf3cb9ba21674bd7159e8a866a6c8c877d2cb9). 25 Des · Transaksi wishlist [0d17ee1](https://github.com/FazaViranza/0132_CardFolio/commit/0d17ee1b30c5584cc108d9e2de050b2a3c4c2925) dan tes isolasi [dec238c](https://github.com/FazaViranza/0132_CardFolio/commit/dec238c171453d0f9de9fd5f5d5c26142996594c). Pemisahan API dimulai di [e716ecb](https://github.com/FazaViranza/0132_API_CardFolio/commit/e716ecb2759797c6dc8826e4e31ec30d658bd9b8) dengan skema [94278b6](https://github.com/FazaViranza/0132_API_CardFolio/commit/94278b697224db7a442c46b6b1f62d5a5c558612), server [788db28](https://github.com/FazaViranza/0132_API_CardFolio/commit/788db28855d9b2991c752beaf371a9b7e435f318) dan tes [e7ab696](https://github.com/FazaViranza/0132_API_CardFolio/commit/e7ab696ccde8eb7190983713d0bf5a5b59378504). |
+| 16 | 28–30 Des | Belum berlangsung saat pembaruan 25 Desember. |
