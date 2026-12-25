@@ -106,6 +106,40 @@ try {
   await request("auth/logout", null, "POST", {refreshToken: fresh.refreshToken});
   for (const refreshToken of [fresh.refreshToken, session.refreshToken])
     await request("auth/refresh", null, "POST", {refreshToken}, 401);
+  await request("admin/expansions", token, "GET", undefined, 403);
+  await pool.query("UPDATE users SET role='admin' WHERE email=$1",[b.email]);
+  const admin = (await request("auth/login", null, "POST", b)).accessToken;
+  const code = "QA" + randomUUID().slice(0,8);
+  const card = {id:code+"-1",name:"Trial",expansionCode:code,cardNumber:1,
+    category:"Trainer",types:[],rarity:"Common"};
+  const sets = "admin/expansions", setPath = sets+"/"+code, path = "admin/cards/"+card.id;
+  const find = async () => (await request("cards?search="+card.id)).cards[0];
+  try {
+    await request(sets,admin,"POST",{code,name:"Test"},201);
+    await request(sets,admin,"POST",{code,name:"Test"},409);
+    await request("admin/cards",admin,"POST",{...card,cardNumber:-1},400);
+    await request("admin/cards",admin,"POST",card,201);
+    await request("admin/cards",admin,"POST",card,409);
+    await request(setPath,admin,"PUT",{name:"Updated"});
+    assert.equal((await find()).expansion_name,"Updated");
+    assert.deepEqual(await request(sets+"?search="+code,admin),[{code,name:"Updated",total:1}]);
+    await request(setPath,admin,"DELETE",undefined,409);
+    await request(path,admin,"PUT",{...card,name:"Updated card"});
+    assert.equal((await find()).name,"Updated card");
+    for (const kind of ["wishlist","collection"]) {
+      await request(kind+"/"+card.id,token,"POST");
+      await request(path,admin,"DELETE",undefined,409);
+      await request(kind+"/"+card.id,token,"DELETE");
+    }
+    await request(path,admin,"DELETE");
+    assert.equal(await find(),undefined);
+    await request(setPath,admin,"DELETE");
+    assert.deepEqual(await request(sets+"?search="+code,admin),[]);
+  } finally {
+    await pool.query("DELETE FROM users WHERE email=$1",[a.email]);
+    await pool.query("DELETE FROM pokemon_cards WHERE id=$1 AND expansion_code=$2",[card.id,code]);
+    await pool.query("DELETE FROM expansions WHERE code=$1",[code]);
+  }
   console.log("API checks passed");
 } finally {
   server.kill();
