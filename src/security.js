@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import jwt from "jsonwebtoken";
 
-export function createAccessToken(user) {
+export function createAccessToken(user, sessionId) {
   return jwt.sign(
-    { sub: String(user.id), role: user.role, email: user.email },
+    { sub: String(user.id), role: user.role, type: "access", sid: String(sessionId) },
     process.env.JWT_ACCESS_SECRET,
     { expiresIn: process.env.ACCESS_TOKEN_TTL || "15m", issuer: "cardfolio-api", audience: "cardfolio-android" }
   );
@@ -23,12 +23,12 @@ export function hashToken(token) {
 
 export function verifyAccessToken(token) {
   return jwt.verify(token, process.env.JWT_ACCESS_SECRET, {
-    issuer: "cardfolio-api", audience: "cardfolio-android"
+    algorithms: ["HS256"], issuer: "cardfolio-api", audience: "cardfolio-android"
   });
 }
 
 export function verifyRefreshToken(token) {
   return jwt.verify(token, process.env.JWT_REFRESH_SECRET, {
-    issuer: "cardfolio-api", audience: "cardfolio-android"
+    algorithms: ["HS256"], issuer: "cardfolio-api", audience: "cardfolio-android"
   });
 }
