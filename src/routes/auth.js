@@ -7,8 +7,13 @@ import { createAccessToken, createRefreshToken, hashToken, verifyRefreshToken } 
 const router = Router();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function issueTokens(user) {
-  return { accessToken: createAccessToken(user), refreshToken: createRefreshToken(user), tokenType: "Bearer" };
+async function issueTokens(user, execute = query) {
+  const refreshToken = createRefreshToken(user);
+  const session = await execute(
+    "INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + ($3 || ' days')::interval) RETURNING id",
+    [user.id, hashToken(refreshToken), String(Number(process.env.REFRESH_TOKEN_DAYS || 30))]
+  );
+  return { accessToken: createAccessToken(user, session.rows[0].id), refreshToken, tokenType: "Bearer" };
 }
 
 router.post("/register", async (req, res, next) => {
@@ -25,9 +30,7 @@ router.post("/register", async (req, res, next) => {
       [name, email, passwordHash]
     );
     const user = result.rows[0];
-    const tokens = issueTokens(user);
-    await query("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + ($3 || ' days')::interval)",
-      [user.id, hashToken(tokens.refreshToken), String(Number(process.env.REFRESH_TOKEN_DAYS || 30))]);
+    const tokens = await issueTokens(user);
     return res.status(201).json({ user, ...tokens });
   } catch (error) {
     if (error.code === "23505") return res.status(409).json({ message: "Email is already registered" });
@@ -44,9 +47,7 @@ router.post("/login", async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
-    const tokens = issueTokens(user);
-    await query("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + ($3 || ' days')::interval)",
-      [user.id, hashToken(tokens.refreshToken), String(Number(process.env.REFRESH_TOKEN_DAYS || 30))]);
+    const tokens = await issueTokens(user);
     delete user.password_hash;
     return res.json({ user, ...tokens });
   } catch (error) { return next(error); }
@@ -60,11 +61,12 @@ router.post("/refresh", async (req, res, next) => {
     let payload;
     try { payload = verifyRefreshToken(token); }
     catch { return res.status(401).json({ message: "Invalid or expired session" }); }
+    if (payload.type !== "refresh" || !payload.sub) return res.status(401).json({ message: "Invalid session" });
     client = await pool.connect();
     await client.query("BEGIN");
     const old = await client.query(
-      "SELECT id, user_id FROM refresh_tokens WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > NOW() FOR UPDATE",
-      [hashToken(token)]
+      "SELECT id, user_id FROM refresh_tokens WHERE token_hash = $1 AND user_id = $2 AND revoked_at IS NULL AND expires_at > NOW() FOR UPDATE",
+      [hashToken(token), payload.sub]
     );
     if (!old.rowCount) {
       await client.query("UPDATE refresh_tokens SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL", [payload.sub]);
@@ -74,12 +76,9 @@ router.post("/refresh", async (req, res, next) => {
     const userResult = await client.query("SELECT id, name, email, role FROM users WHERE id = $1", [old.rows[0].user_id]);
     if (!userResult.rowCount) throw new Error("User not found");
     const user = userResult.rows[0];
-    const tokens = issueTokens(user);
+    const tokens = await issueTokens(user, client.query.bind(client));
     await client.query("UPDATE refresh_tokens SET revoked_at = NOW() WHERE id = $1", [old.rows[0].id]);
-    await client.query(
-      "INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + ($3 || ' days')::interval)",
-      [user.id, hashToken(tokens.refreshToken), String(Number(process.env.REFRESH_TOKEN_DAYS || 30))]
-    );
+
     await client.query("COMMIT");
     return res.json({ user, ...tokens });
   } catch (error) {
