@@ -51,7 +51,7 @@ try {
   await request("auth/register", null, "POST", a, 201);
   await request("auth/register", null, "POST", a, 409);
   const session = await request("auth/login", null, "POST", a);
-  const token = session.accessToken;
+  let token = session.accessToken;
   const other = (await request("auth/register", null, "POST", b, 201)).accessToken;
   assert.equal((await request("profile", token, "PATCH", { name: "Zaa" })).user.name, "Zaa");
   await request("profile", token, "PATCH", { name: {} }, 400);
@@ -97,15 +97,56 @@ try {
   assert.equal(stats.expansionCount, 6);
   for (const extra of ["LOR-005", "SVI-005", "DLR-005", "CRZ-GG1", "30C-B", "30C-R", "30C-G", "SIT-TG5"])
     await request("collection/" + extra, token, "DELETE");
+  const owner = session.user.id;
+  const second = (await request("auth/me", other)).user.id;
+  const count = async (table, userId) => (await pool.query(
+    "SELECT 1 FROM " + table + " WHERE user_id=$1 AND card_id=$2", [userId, id]
+  )).rowCount;
+  await request("collection", session.refreshToken, "GET", undefined, 401);
+  for (const kind of ["collection", "wishlist"]) {
+    for (const method of ["POST", "PATCH", "DELETE"])
+      await request(kind + "/" + id, null, method, {}, 401);
+  }
+  for (const kind of ["cards", "expansions"]) {
+    for (const method of ["POST", "PUT", "DELETE"]) {
+      const route = "admin/" + kind + (method === "POST" ? "" : "/unknown");
+      await request(route, null, method, {}, 401);
+      await request(route, token, method, {}, 403);
+    }
+  }
+  assert.equal(await count("wishlist_entries", owner), 0);
+  assert.equal(await count("collection_entries", owner), 1);
+  assert.equal(await count("wishlist_entries", second), 1);
   const fresh = await request("auth/refresh", null, "POST", {refreshToken: session.refreshToken});
   assert.notEqual(fresh.refreshToken, session.refreshToken);
+  await request("collection", token, "GET", undefined, 401);
   for (const kind of ["collection", "wishlist"]) {
     await request(kind + "/" + id, fresh.accessToken, "DELETE");
-    assert.equal((await request(kind, token)).cards.length, 0);
+    assert.equal((await request(kind, fresh.accessToken)).cards.length, 0);
   }
+  assert.equal(await count("collection_entries", owner), 0);
+  for (const kind of ["wishlist","collection"]) {
+    const table = kind + "_entries";
+    const path = kind + "/" + id;
+    await request(path, other, "POST");
+    await request(path, fresh.accessToken, "POST");
+    await request(path, other, "PATCH", {note:"B"});
+    await request(path, fresh.accessToken, "DELETE");
+    assert.equal(await count(table, owner), 0);
+    assert.equal(await count(table, second), 1);
+    assert.equal((await request(kind, other)).cards[0].note, "B");
+    await request(path, other, "DELETE");
+    assert.equal(await count(table, second), 0);
+    assert.equal((await pool.query("SELECT 1 FROM pokemon_cards WHERE id=$1",[id])).rowCount, 1);
+    console.log(kind, "SQL delete and owner isolation passed");
+  }
+  const sibling = await request("auth/login", null, "POST", a);
   await request("auth/logout", null, "POST", {refreshToken: fresh.refreshToken});
+  await request("collection/"+id, fresh.accessToken, "POST", {}, 401);
+  await request("auth/me", sibling.accessToken);
   for (const refreshToken of [fresh.refreshToken, session.refreshToken])
     await request("auth/refresh", null, "POST", {refreshToken}, 401);
+  token = (await request("auth/login", null, "POST", a)).accessToken;
   await request("admin/expansions", token, "GET", undefined, 403);
   await pool.query("UPDATE users SET role='admin' WHERE email=$1",[b.email]);
   const admin = (await request("auth/login", null, "POST", b)).accessToken;
@@ -135,6 +176,9 @@ try {
     assert.equal(await find(),undefined);
     await request(setPath,admin,"DELETE");
     assert.deepEqual(await request(sets+"?search="+code,admin),[]);
+    await pool.query("UPDATE users SET role='user' WHERE email=$1",[b.email]);
+    await request(sets,admin,"GET",undefined,401);
+    console.log("Session rotation, logout, role checks and anonymous write denial passed");
   } finally {
     await pool.query("DELETE FROM users WHERE email=$1",[a.email]);
     await pool.query("DELETE FROM pokemon_cards WHERE id=$1 AND expansion_code=$2",[card.id,code]);
