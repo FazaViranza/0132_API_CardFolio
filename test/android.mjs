@@ -23,11 +23,11 @@ const port = 'tcp:14613'
 const pkg = 'com.example.cardfolio.syncprobe'
 const connected = []
 function run(d, phase) {
-    const name = phase === 'srs' ? 'SrsAccountTest' : phase === 'admin' ? 'AdminFlowTest' : 'DeviceSyncTest'
+    const name = phase === 'navigation' ? 'CardfolioNavigationTest' : phase === 'srs' ? 'SrsAccountTest' : phase === 'admin' ? 'AdminFlowTest' : 'DeviceSyncTest'
     const result = adb(d,'shell','am','instrument','-w','-e','class','com.example.cardfolio.'+name,
         '-e','trial',phase === 'admin' ? trial : trial+'b','-e','phase',phase,pkg+'.test/androidx.test.runner.AndroidJUnitRunner')
     console.log(d,phase,result.replaceAll(trial,'[trial]').slice(0,800))
-    assert(/OK \(1 test\)/.test(result))
+    assert(result.includes(phase === 'navigation' ? 'OK (5 tests)' : 'OK (1 test)'))
 }
 await root.connect()
 try {
@@ -56,6 +56,15 @@ try {
         // Registration requires a fresh probe session, independent of B2 login.
         assert(adb(b,'shell','pm','clear',pkg).includes('Success'))
         run(b,'srs')
+        // Real collector login for the navigation tests, scoped to the disposable database.
+        const nav = trial+'bnav'
+        const {rows:[collector]} = await client.query(
+            "INSERT INTO users(name,email,password_hash) VALUES ('QA Collector',$1,$2) RETURNING id",
+            [nav+'@example.org',await bcrypt.hash(nav,10)])
+        await client.query("INSERT INTO collection_entries(user_id,card_id) VALUES ($1,'LOR-TG5')",[collector.id])
+        await client.query("INSERT INTO wishlist_entries(user_id,card_id) VALUES ($1,'DLR-140')",[collector.id])
+        assert(adb(a,'shell','pm','clear',pkg).includes('Success'))
+        run(a,'navigation')
         assert.equal((await client.query('SELECT count(*) FROM pokemon_cards')).rows[0].count,'5447')
     } finally {
         server?.kill()
