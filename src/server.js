@@ -12,7 +12,7 @@ import dashboardRoutes from "./routes/dashboard.js";
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
+if (process.env.CORS_ORIGIN) app.use(cors({ origin: process.env.CORS_ORIGIN }));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/health", async (_req, res) => {
@@ -29,7 +29,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use((err, _req, res, _next) => {
   if (err.type === "entity.parse.failed") return res.status(400).json({ message: "Invalid JSON" });
   if (err.type === "entity.too.large") return res.status(413).json({ message: "Payload too large" });
-  console.error(err);
+  console.error("Request failed", err.code || err.name);
   return res.status(500).json({ message: "Internal server error" });
 });
 
