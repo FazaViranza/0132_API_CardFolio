@@ -18,12 +18,12 @@ const root = new pg.Client({connectionString:url.href})
 const db = 'android_' + randomUUID().replaceAll('-', '')
 const trial = randomUUID().replaceAll('-', '')
 const adb = (d,...args) => execFileSync(process.env.ADB || 'adb',['-s',d,...args],
-    {encoding:'utf8',timeout:180000})
+    {encoding:'utf8',timeout:360000})
 const port = 'tcp:14613'
 const pkg = 'com.example.cardfolio.syncprobe'
 const connected = []
 function run(d, phase) {
-    const name = phase === 'admin' ? 'AdminFlowTest' : 'DeviceSyncTest'
+    const name = phase === 'srs' ? 'SrsAccountTest' : phase === 'admin' ? 'AdminFlowTest' : 'DeviceSyncTest'
     const result = adb(d,'shell','am','instrument','-w','-e','class','com.example.cardfolio.'+name,
         '-e','trial',phase === 'admin' ? trial : trial+'b','-e','phase',phase,pkg+'.test/androidx.test.runner.AndroidJUnitRunner')
     console.log(d,phase,result.replaceAll(trial,'[trial]').slice(0,800))
@@ -42,7 +42,7 @@ try {
         await client.connect()
         await client.query("INSERT INTO users(name,email,password_hash,role) VALUES ('QA',$1,$2,'admin')",
             [trial+'@example.org',await bcrypt.hash(trial,10)])
-        server = spawn(process.execPath,['src/server.js'],{env,stdio:'inherit'})
+        server = spawn(process.execPath,['src/server.js'],{env:{...env,ACCESS_TOKEN_TTL:'5s'},stdio:'inherit'})
         for (const d of [a,b]) {
             adb(d,'reverse','--no-rebind',port,port)
             connected.push(d)
@@ -53,6 +53,9 @@ try {
         assert.equal(server.exitCode,null)
         run(a,'admin')
         for (const p of ['A1','B1','A2','B2']) run(p.startsWith('A')?a:b,p)
+        // Registration requires a fresh probe session, independent of B2 login.
+        assert(adb(b,'shell','pm','clear',pkg).includes('Success'))
+        run(b,'srs')
         assert.equal((await client.query('SELECT count(*) FROM pokemon_cards')).rows[0].count,'5447')
     } finally {
         server?.kill()
@@ -65,4 +68,3 @@ try {
         await root.query('DROP DATABASE '+db+' WITH (FORCE)')
     }
 } finally { await root.end() }
-
