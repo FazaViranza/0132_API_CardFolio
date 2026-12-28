@@ -3,10 +3,11 @@ import { authenticate } from "../middleware/auth.js";
 import { pool, query } from "../db.js";
 
 const router = Router();
-router.use(authenticate);
+
 
 function listRoutes(table, prefix) {
   const r = Router();
+  r.use(authenticate);
   r.get("/", async (req, res, next) => {
     try {
       const result = await query(
