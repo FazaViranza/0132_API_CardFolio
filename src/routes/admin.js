@@ -7,6 +7,13 @@ router.use(authenticate, authorize("admin"));
 const valid = (v, max) => typeof v === "string" && v.trim().length > 0 &&
   v.length <= max && !v.includes("\0") && v.isWellFormed();
 const code = (v, max) => valid(v, max) && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(v);
+function validImage(value) {
+  if (value == null || value === "") return true;
+  if (!valid(value, 2048) || !/^https:\/\/[^/?#@]+(?:[/?#]|$)/.test(value) ||
+      /[\s\\\u0000-\u001f\u007f]/.test(value) || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return !!url.hostname && !url.username && !url.password;
+}
 const invalid = res => res.status(400).json({message: "Invalid fields"});
 const send = (res, result, status=200) => result.rowCount
   ? res.status(status).json({message:"Saved", ...result.rows[0]})
@@ -48,8 +55,7 @@ async function writeCard(req,res,next) {
         !Number.isInteger(c.cardNumber) || c.cardNumber < 0 || c.cardNumber > 2147483647 ||
         !valid(c.category,30) || !valid(c.rarity,60) || !Array.isArray(types) ||
         !types.every(t => valid(t,50)) ||
-        (c.imageUrl && (!valid(c.imageUrl,2048) || !URL.canParse(c.imageUrl) ||
-          new URL(c.imageUrl).protocol !== "https:"))) return invalid(res);
+        !validImage(c.imageUrl)) return invalid(res);
     const params = [id,c.name.trim(),c.expansionCode,c.cardNumber,c.category.trim(),
       types.map(t=>t.trim()),c.rarity.trim(),c.imageUrl || null];
     const create = req.method === "POST";
