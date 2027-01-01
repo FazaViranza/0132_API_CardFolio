@@ -17,7 +17,7 @@ async function request(path, token, method = "GET", data, expected = 200) {
   return response.json();
 }
 const account = () => ({ name: "Test Collector", email: randomUUID() + "@example.org", password: randomUUID() });
-const a = account(), b = account();
+const a = {...account(), password:randomUUID().slice(0,8)}, b = account();
 try {
   for (let i = 0; i < 50; i++) {
     if (await fetch(base + "/health").then(r => r.ok).catch(() => false)) break;
@@ -48,7 +48,12 @@ try {
   assert.deepEqual(cards.find(c => c.id === "DLR-001").types, ["Grass"]);
   const id = "LOR-TG5";
   await request("collection", null, "GET", undefined, 401);
+  for (const email of ["no-at.example.org","@example.org","a@@example.org","a@domain","a@x..org"])
+    await request("auth/register", null, "POST", {...a,email}, 400);
+  for (const password of ["1234567","        ","1234567 ","😀😀😀😀","x".repeat(73)])
+    await request("auth/register", null, "POST", {...a,password}, 400);
   await request("auth/register", null, "POST", a, 201);
+  await request("auth/register", null, "POST", {...a,email:" "+a.email.toUpperCase()+" "}, 409);
   await request("auth/register", null, "POST", a, 409);
   const session = await request("auth/login", null, "POST", a);
   let token = session.accessToken;
@@ -152,13 +157,15 @@ try {
   const admin = (await request("auth/login", null, "POST", b)).accessToken;
   const code = "QA" + randomUUID().slice(0,8);
   const card = {id:code+"-1",name:"Trial",expansionCode:code,cardNumber:1,
-    category:"Trainer",types:[],rarity:"Common"};
+    category:"Trainer",types:[],rarity:"Common",imageUrl:"https://example.org/card.png"};
   const sets = "admin/expansions", setPath = sets+"/"+code, path = "admin/cards/"+card.id;
   const find = async () => (await request("cards?search="+card.id)).cards[0];
   try {
     await request(sets,admin,"POST",{code,name:"Test"},201);
     await request(sets,admin,"POST",{code,name:"Test"},409);
     for (const fields of [
+      {name:"a"}, {id:"a"}, {cardNumber:2}, {category:"a"}, {types:["a"]}, {rarity:"a"},
+      {imageUrl:null}, {imageUrl:undefined}, {imageUrl:""}, {category:"Pokemon",types:[]},
       {cardNumber:-1}, {cardNumber:2147483648}, {cardNumber:1.5},
       {name:" "}, {category:"x".repeat(31)}, {rarity:"x".repeat(61)},
       {id:"bad code"}, {types:["x".repeat(51)]}, {imageUrl:false},
