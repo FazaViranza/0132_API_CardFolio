@@ -76,6 +76,12 @@ Rentang pertemuan berikut merupakan pengelompokan kalender Senin–Minggu dalam 
 | 15 | 21–27 Des | 22 Des · Konfigurasi dan tes integrasi [cba818d](https://github.com/FazaViranza/0132_CardFolio/commit/cba818d33cd4f20603687b7c69b70b16f82c1c4a). 24 Des · Seeder 5.447 kartu [afaf3cb](https://github.com/FazaViranza/0132_CardFolio/commit/afaf3cb9ba21674bd7159e8a866a6c8c877d2cb9). 25 Des · Transaksi wishlist [0d17ee1](https://github.com/FazaViranza/0132_CardFolio/commit/0d17ee1b30c5584cc108d9e2de050b2a3c4c2925) dan tes isolasi [dec238c](https://github.com/FazaViranza/0132_CardFolio/commit/dec238c171453d0f9de9fd5f5d5c26142996594c). Pemisahan API dimulai di [e716ecb](https://github.com/FazaViranza/0132_API_CardFolio/commit/e716ecb2759797c6dc8826e4e31ec30d658bd9b8) dengan skema [94278b6](https://github.com/FazaViranza/0132_API_CardFolio/commit/94278b697224db7a442c46b6b1f62d5a5c558612), server [788db28](https://github.com/FazaViranza/0132_API_CardFolio/commit/788db28855d9b2991c752beaf371a9b7e435f318) dan tes [e7ab696](https://github.com/FazaViranza/0132_API_CardFolio/commit/e7ab696ccde8eb7190983713d0bf5a5b59378504). Pada 25 Des, API HTTPS dan sinkronisasi dua emulator lulus. Runner [984cab9](https://github.com/FazaViranza/0132_API_CardFolio/commit/984cab9) menguji admin dengan PostgreSQL sementara. |
 | 16 | 28–30 Des | 28 Des · [Uji sesi kedaluwarsa dan registrasi](https://github.com/FazaViranza/0132_API_CardFolio/commit/d611b4c). 29 Des · Validasi sesi aktif dan role di server. [Tes API](test/api.mjs) mengonfirmasi penolakan tulis tanpa sesi, pemisahan dua akun serta penghapusan baris di PostgreSQL tanpa menghapus kartu katalog. |
 
+### Pembaruan 1 Januari 2027 · WIB
+
+- Registrasi [2730f6f](https://github.com/FazaViranza/0132_API_CardFolio/commit/2730f6f158a1ff88d825e3a7d0e7625c393f6678) memvalidasi format email serta kata sandi minimal 8 karakter di luar spasi awal dan akhir, maksimal 72 byte. Email dinormalisasi sebelum disimpan. Duplikat mengembalikan HTTP 409.
+- Validasi kartu [43fdbb8](https://github.com/FazaViranza/0132_API_CardFolio/commit/43fdbb8f0d9c3e8049369285e45705b8712c6d46) dan [tes integrasi](test/api.mjs) [17cf82c](https://github.com/FazaViranza/0132_API_CardFolio/commit/17cf82c3526f490e364acf887a4771e30ef8aa80) mencakup konsistensi ID, atribut katalog dan URL gambar wajib.
+- Dalam pengujian lokal dengan simulasi database, 59 pemeriksaan HTTP dan validasi 5.447 entri katalog lulus. Pengujian ini tidak memuat gambar atau memverifikasi isi database produksi. Tes integrasi PostgreSQL belum dijalankan ulang untuk revisi ini.
+
 ### Verifikasi API lokal di Windows
 
 Gunakan database PostgreSQL khusus tes yang sudah memiliki skema dan dataset 5.447 kartu. Jika konfigurasi tes disimpan di luar repositori, Node.js 22 dapat memuatnya langsung dari PowerShell.
@@ -93,6 +99,17 @@ Tes memeriksa respons 400 untuk JSON rusak, 413 untuk payload lebih dari 1 MiB, 
 
 Buat cadangan terlebih dahulu. Untuk volume lama, jalankan `psql -X -1 -v ON_ERROR_STOP=1 -f sql/schema.sql` pada database yang dituju sebelum memulai API atau seed. Docker hanya menjalankan skrip init secara otomatis pada volume kosong. Jangan menghapus volume untuk migrasi.
 
-Admin membuat ekspansi dengan code dan name. Kode menjadi identitas tetap. Saat mengedit nama, seluruh kartu pada kode tersebut ikut berubah. Kartu baru memerlukan id, name, expansionCode, cardNumber (bilangan bulat mulai 0), category dan rarity. types berupa array. imageUrl boleh kosong atau URL HTTPS. Nama ekspansi diambil dari database. Pencarian /api/cards?search= menerima nama dan ID.
+Admin membuat ekspansi dengan code dan name. Kode menjadi identitas tetap. Saat mengedit nama, seluruh kartu pada kode tersebut ikut berubah. Pencarian `/api/cards?search=` menerima nama dan ID.
+
+### Validasi penambahan dan perubahan kartu
+
+| Field | Ketentuan |
+| --- | --- |
+| `id`, `expansionCode`, `cardNumber` | ID mengikuti kode ekspansi dan nomor cetak. Contoh `DLR-001`, `DLR`, `1`. Nomor 0 khusus subset R, G dan B. |
+| `name` | 2–150 karakter, dengan pengecualian kartu Trainer bernama N. |
+| `category`, `types`, `rarity` | Kategori Pokemon, Trainer atau Energy. Tipe berupa array tanpa duplikat, minimal satu untuk Pokemon. Rarity mengikuti [daftar yang diterima](src/routes/admin.js). |
+| `imageUrl` | URL HTTPS wajib, maksimal 2.048 karakter dan tanpa kredensial. API memeriksa format URL. Aplikasi Android memeriksa keberhasilan pemuatan gambar. |
+
+Nama ekspansi berasal dari database.
 
 Server menolak akses admin dari kolektor (403) serta penghapusan ekspansi atau kartu yang digunakan (409). Registrasi membuat akun kolektor. Akun admin tes hanya hidup selama pengujian dan tidak memberikan hak pada akun aplikasi.
