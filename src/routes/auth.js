@@ -5,7 +5,7 @@ import { authenticate } from "../middleware/auth.js";
 import { createAccessToken, createRefreshToken, hashToken, verifyRefreshToken } from "../security.js";
 
 const router = Router();
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailPattern = /^[a-z0-9_+%-]+(?:\.[a-z0-9_+%-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 
 async function issueTokens(user, execute = query) {
   const refreshToken = createRefreshToken(user);
@@ -21,7 +21,7 @@ router.post("/register", async (req, res, next) => {
     const name = (typeof req.body?.name === "string" ? req.body.name : "").trim();
     const email = (typeof req.body?.email === "string" ? req.body.email : "").trim().toLowerCase();
     const password = (typeof req.body?.password === "string" ? req.body.password : "");
-    if (name.length < 2 || name.length > 60 || email.length > 255 || !emailPattern.test(email) || password.length < 8 || Buffer.byteLength(password) > 72) {
+    if (name.length < 2 || name.length > 60 || email.length > 255 || !emailPattern.test(email) || !password.isWellFormed() || Array.from(password.trim()).length < 8 || Buffer.byteLength(password) > 72) {
       return res.status(400).json({ message: "Name (2–60 characters), valid email and password (8+ characters, max 72 bytes) are required" });
     }
     const passwordHash = await bcrypt.hash(password, 12);
