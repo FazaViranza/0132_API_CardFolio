@@ -158,13 +158,20 @@ try {
   try {
     await request(sets,admin,"POST",{code,name:"Test"},201);
     await request(sets,admin,"POST",{code,name:"Test"},409);
-    await request("admin/cards",admin,"POST",{...card,cardNumber:-1},400);
+    for (const fields of [
+      {cardNumber:-1}, {cardNumber:2147483648}, {cardNumber:1.5},
+      {name:" "}, {category:"x".repeat(31)}, {rarity:"x".repeat(61)},
+      {id:"bad code"}, {types:["x".repeat(51)]}, {imageUrl:false},
+      {imageUrl:"http://example.org/card.png"}, {imageUrl:"https://user@example.org/a"},
+      {imageUrl:"https:///missing-host"}, {imageUrl:"https://example.org/a b"}
+    ]) await request("admin/cards",admin,"POST",{...card,...fields},400);
     await request("admin/cards",admin,"POST",card,201);
     await request("admin/cards",admin,"POST",card,409);
     await request(setPath,admin,"PUT",{name:"Updated"});
     assert.equal((await find()).expansion_name,"Updated");
     assert.deepEqual(await request(sets+"?search="+code,admin),[{code,name:"Updated",total:1}]);
     await request(setPath,admin,"DELETE",undefined,409);
+    await request(path,admin,"PUT",{...card,imageUrl:0},400);
     await request(path,admin,"PUT",{...card,name:"Updated card"});
     assert.equal((await find()).name,"Updated card");
     for (const kind of ["wishlist","collection"]) {
